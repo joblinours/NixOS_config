@@ -259,6 +259,10 @@ VBoxManage modifyvm "<nom-de-la-VM>" --nested-hw-virt on
   exegol install
   ```
   Le premier lancement demande d'accepter l'EULA ; licence Pro : `exegol activate`. Le serveur MCP `exegol-mcp` est déclaré automatiquement dans Claude Code (stdio, `claude mcp list`).
+- **AppImage** : `programs.appimage` (binfmt) lance les `.AppImage` directement, sans `appimage-run`. Ex. AnythingLLM avec son script officiel :
+  ```bash
+  curl -fsSL https://cdn.anythingllm.com/latest/installer.sh | sh
+  ```
 - **Exegol Studio** (extension VS Code, absente du Marketplace Microsoft) : tout est prêt (Docker, groupe docker, `exegol` dans le PATH), il reste à l'installer depuis Open VSX :
   ```bash
   exegol-studio-install

@@ -24,6 +24,15 @@
   boot.kernelModules = [ "vhost_vsock" ];
   users.users.${username}.extraGroups = [ "kvm" ];
 
+  # ── AppImage ──────────────────────────────────────────────────────
+  # appimage-run + enregistrement binfmt : un .AppImage se lance directement
+  # (./Appli.AppImage), dans un environnement FHS fourni par Nix.
+  # Ex. AnythingLLM installé par son script officiel (~/AnythingLLMDesktop).
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   # ── Périphériques ─────────────────────────────────────────────────
   hardware.flipperzero.enable = true; # règles udev qFlipper
   # Logitech MX Master 3 / MX Keys : Solaar (appairage Bolt/Unifying, batterie, boutons)
