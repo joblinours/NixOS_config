@@ -259,7 +259,8 @@ VBoxManage modifyvm "<nom-de-la-VM>" --nested-hw-virt on
   exegol install
   ```
   Le premier lancement demande d'accepter l'EULA ; licence Pro : `exegol activate`. Le serveur MCP `exegol-mcp` est déclaré automatiquement dans Claude Code (stdio, `claude mcp list`).
-- **AppImage** : `programs.appimage` (binfmt) lance les `.AppImage` directement, sans `appimage-run`. Ex. AnythingLLM avec son script officiel :
+- **AppImage** : `programs.appimage` (binfmt) lance les `.AppImage` directement, sans `appimage-run`.
+- **AnythingLLM** (`modules/anythingllm.nix`) : installer ou mettre à jour avec le script officiel, puis lancer avec `anythingllm` ou depuis le menu (corrige au passage les moteurs Prisma, introuvables pour NixOS) :
   ```bash
   curl -fsSL https://cdn.anythingllm.com/latest/installer.sh | sh
   ```

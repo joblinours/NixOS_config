@@ -10,6 +10,7 @@
     ./virtualisation.nix
     ./security.nix
     ./apps.nix
+    ./anythingllm.nix
     ./network-tools.nix
     ./gaming.nix
     ./monitoring.nix

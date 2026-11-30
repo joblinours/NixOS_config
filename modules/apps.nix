@@ -27,7 +27,7 @@
   # ── AppImage ──────────────────────────────────────────────────────
   # appimage-run + enregistrement binfmt : un .AppImage se lance directement
   # (./Appli.AppImage), dans un environnement FHS fourni par Nix.
-  # Ex. AnythingLLM installé par son script officiel (~/AnythingLLMDesktop).
+  # Ex. AnythingLLM : voir anythingllm.nix (commande `anythingllm`).
   programs.appimage = {
     enable = true;
     binfmt = true;
