@@ -130,6 +130,11 @@ in
           source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
         fi
       '')
+      # Complétions générées par des outils hors Nix (exegol : modules/exegol.nix).
+      # Doit précéder compinit.
+      (lib.mkOrder 550 ''
+        fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+      '')
       ''
         [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
       ''

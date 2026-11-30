@@ -16,6 +16,7 @@
     ./vm.nix
     ./dev.nix
     ./pentest.nix
+    ./exegol.nix
     ./dfir.nix
     ./flatpak.nix
     ./secrets.nix

@@ -251,7 +251,18 @@ VBoxManage modifyvm "<nom-de-la-VM>" --nested-hw-virt on
   ```bash
   plaso log2timeline --storage-file /data/out.plaso /data/image.E01
   ```
-- **Exegol :** à installer toi-même. Docker et le GPU dans les conteneurs sont prêts.
+- **Exegol** (`modules/exegol.nix`) : wrapper et serveur MCP installés avec `uv tool`, mis à jour à chaque ouverture de session et chaque semaine (`exegol-sync` pour forcer). Première fois :
+  ```bash
+  exegol-sync
+  ```
+  ```bash
+  exegol install
+  ```
+  Le premier lancement demande d'accepter l'EULA ; licence Pro : `exegol activate`. Le serveur MCP `exegol-mcp` est déclaré automatiquement dans Claude Code (stdio, `claude mcp list`).
+- **Exegol Studio** (extension VS Code, absente du Marketplace Microsoft) : tout est prêt (Docker, groupe docker, `exegol` dans le PATH), il reste à l'installer depuis Open VSX :
+  ```bash
+  exegol-studio-install
+  ```
 
 ### Secrets : ajouter la clé de l'host
 
