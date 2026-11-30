@@ -322,7 +322,7 @@ Il termine par une vérification d'intégrité (`restic check`). **Note le mot d
    Le script affiche **chaque disque qui sera effacé** (modèle et taille). Vérifie bien la liste, puis tape `OUI`.
 4. Après le redémarrage : `nvidia-smi`, `docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi`, puis `scripts/test.sh`.
 
-L'extension pack VirtualBox est compilé localement au premier build : c'est long, c'est normal.
+L'extension pack VirtualBox est compilé localement au premier build : c'est long, c'est normal. VirtualBox est figé sur l'input `nixpkgs-vbox` (`flake.nix`) : les mises à jour ne le recompilent pas. Pour le mettre à jour, changer le rev de cet input.
 
 ### c. Restaurer (sur NixOS)
 

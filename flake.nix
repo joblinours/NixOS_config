@@ -4,6 +4,13 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    # VirtualBox figé (modules/virtualisation.nix) : avec l'extension pack, il est
+    # compilé localement (~20 min). Épinglé par révision, `nix flake update` ne le
+    # bouge pas : compilé une fois, puis repris du store tant que ce rev ne change pas.
+    # Pour mettre VirtualBox à jour : remplacer le rev (ex. par celui de nixpkgs
+    # dans flake.lock), puis `nix flake update nixpkgs-vbox`.
+    nixpkgs-vbox.url = "github:NixOS/nixpkgs/ac588ef1c914865dad517b337ea0eb9694a4021c";
+
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
