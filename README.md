@@ -251,7 +251,23 @@ VBoxManage modifyvm "<nom-de-la-VM>" --nested-hw-virt on
   ```bash
   plaso log2timeline --storage-file /data/out.plaso /data/image.E01
   ```
-- **Exegol :** à installer toi-même. Docker et le GPU dans les conteneurs sont prêts.
+- **Exegol** (`modules/exegol.nix`) : wrapper et serveur MCP installés avec `uv tool`, mis à jour à chaque ouverture de session et chaque semaine (`exegol-sync` pour forcer). Première fois :
+  ```bash
+  exegol-sync
+  ```
+  ```bash
+  exegol install
+  ```
+  Le premier lancement demande d'accepter l'EULA ; licence Pro : `exegol activate`. Le serveur MCP `exegol-mcp` est déclaré automatiquement dans Claude Code (stdio, `claude mcp list`).
+- **AppImage** : `programs.appimage` (binfmt) lance les `.AppImage` directement, sans `appimage-run`.
+- **AnythingLLM** (`modules/anythingllm.nix`) : installer ou mettre à jour avec le script officiel, puis lancer avec `anythingllm` ou depuis le menu (corrige au passage les moteurs Prisma, introuvables pour NixOS) :
+  ```bash
+  curl -fsSL https://cdn.anythingllm.com/latest/installer.sh | sh
+  ```
+- **Exegol Studio** (extension VS Code, absente du Marketplace Microsoft) : tout est prêt (Docker, groupe docker, `exegol` dans le PATH), il reste à l'installer depuis Open VSX :
+  ```bash
+  exegol-studio-install
+  ```
 
 ### Secrets : ajouter la clé de l'host
 
@@ -307,7 +323,7 @@ Il termine par une vérification d'intégrité (`restic check`). **Note le mot d
    Le script affiche **chaque disque qui sera effacé** (modèle et taille). Vérifie bien la liste, puis tape `OUI`.
 4. Après le redémarrage : `nvidia-smi`, `docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi`, puis `scripts/test.sh`.
 
-L'extension pack VirtualBox est compilé localement au premier build : c'est long, c'est normal.
+L'extension pack VirtualBox est compilé localement au premier build : c'est long, c'est normal. VirtualBox est figé sur l'input `nixpkgs-vbox` (`flake.nix`) : les mises à jour ne le recompilent pas. Pour le mettre à jour, changer le rev de cet input.
 
 ### c. Restaurer (sur NixOS)
 

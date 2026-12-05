@@ -10,12 +10,14 @@
     ./virtualisation.nix
     ./security.nix
     ./apps.nix
+    ./anythingllm.nix
     ./network-tools.nix
     ./gaming.nix
     ./monitoring.nix
     ./vm.nix
     ./dev.nix
     ./pentest.nix
+    ./exegol.nix
     ./dfir.nix
     ./flatpak.nix
     ./secrets.nix

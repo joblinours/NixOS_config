@@ -4,6 +4,13 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    # VirtualBox figé (modules/virtualisation.nix) : avec l'extension pack, il est
+    # compilé localement (~20 min). Épinglé par révision, `nix flake update` ne le
+    # bouge pas : compilé une fois, puis repris du store tant que ce rev ne change pas.
+    # Pour mettre VirtualBox à jour : remplacer le rev (ex. par celui de nixpkgs
+    # dans flake.lock), puis `nix flake update nixpkgs-vbox`.
+    nixpkgs-vbox.url = "github:NixOS/nixpkgs/ac588ef1c914865dad517b337ea0eb9694a4021c";
+
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -96,15 +103,26 @@
         # .deb officiel d'Anthropic dans un environnement FHS (voir pkgs/claude-desktop)
         claude-desktop = final.callPackage ./pkgs/claude-desktop/package.nix { };
 
-        # Correctif : VS Code 1.144 a déplacé ripgrep, le postPatch de nixpkgs 26.05
-        # vise l'ancien chemin et le build échoue (rm: cannot remove …/rg).
-        # À retirer quand nixpkgs sera corrigé (le build passera sans).
+        # Correctif VS Code / ripgrep, indépendant de la version :
+        # nixpkgs remplace le rg embarqué par celui de Nix avec un chemin écrit en
+        # dur (rm …/rg), mais VS Code le déplace selon les versions (1.119 :
+        # node_modules/@vscode/ripgrep, 1.144 : node_modules.asar.unpacked/
+        # @vscode/ripgrep-universal/…) → « rm: cannot remove …/rg ».
+        # On retire ces lignes et on remplace chaque rg trouvé, où qu'il soit.
         vscode = prev.vscode.overrideAttrs (old: {
           postPatch =
-            builtins.replaceStrings
-              [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
-              [ "resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
-              (old.postPatch or "");
+            prev.lib.concatStrings (
+              builtins.filter builtins.isString (
+                builtins.split "rm [^\n]*/rg\nln -s [^\n]*/rg\n" (old.postPatch or "")
+              )
+            )
+            + prev.lib.optionalString final.stdenv.hostPlatform.isLinux ''
+              find resources/app -name rg -path '*ripgrep*/bin/*' \( -type f -o -type l \) |
+                while read -r rg; do
+                  rm -f "$rg"
+                  ln -s ${final.ripgrep}/bin/rg "$rg"
+                done
+            '';
         });
 
         # Correctif : AnyDesk a remplacé l'archive 8.1.0 sur son serveur sans changer
